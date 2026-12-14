@@ -1,0 +1,17 @@
+[birthday] In this town, everyone has an evil twin. It wakes up on your thirteenth birthday.
+[price] Beat your twin, and you get a superpower. Lose... and you turn into a monster.
+[powers] Jax the football kid beat his twin, and now he lifts cars. Priya beat hers, and runs faster than the bus.
+[knock] The kids who lost? You hear them at night. Knock. Knock. Knock.
+[rule] There's only one rule: only one of you walks out.
+[milo] Me? I'm Milo. The weakest kid in town. I can't even open a jar.
+[grandpa] Grandpa told me once: a mirror can only hit you if you hit it first.
+[midnight] Then one day... it was midnight. I turned thirteen.
+[twin] My twin stepped out. Same face. No fear. He charged.
+[sorry] I did the only thing I'm good at. I covered my face and cried: sorry!
+[fists] He said it too. Sorry. His fists dropped.
+[copy] Nobody ever told us twins copy everything. Everyone else hit first.
+[dawn] Dawn. We opened the door together. The whole town was waiting.
+[reflect] And that's when I saw it. Mom's reflection in the window... moved late.
+[cage] Mom never won her fight at thirteen. Her twin did.
+[noreflect] Every grown-up here is a twin who won.
+[end] Rule one: only one of you walks out. Funny thing about rules... we never asked the twins.
