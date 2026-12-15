@@ -58,6 +58,8 @@ jobs:
   assemble:
     needs: render-chunks
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -74,3 +76,14 @@ jobs:
         with:
           name: final-video
           path: final.mp4
+      - name: Also save the video to the repo (branch 'renders') so it can be fetched with git
+        run: |
+          cp final.mp4 "$RUNNER_TEMP/final.mp4"
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git checkout --orphan renders
+          git rm -rf . >/dev/null 2>&1 || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp "$RUNNER_TEMP/final.mp4" ./black_bus_${{ github.event.inputs.composition || 'Preview' }}.mp4
+          git add -A
+          git commit -m "Black Bus render" -q
+          git push -f origin renders
