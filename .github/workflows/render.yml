@@ -3,9 +3,6 @@ name: Render video
 # Renders "Don't Beat Your Twin" on GitHub's servers, no install needed.
 # Actions tab -> "Render video" -> Run workflow -> pick Preview (small, fast) or Video (Full HD 1080x1920) -> download the artifact "final-video".
 on:
-  push:
-    branches: [main]
-    paths-ignore: ['README.md']
   workflow_dispatch:
     inputs:
       composition:

@@ -171,3 +171,45 @@ export const Glow: React.FC<{p: V3; c?: string; s?: number}> = ({p, c = '#ffb020
 /** speed streaks behind a runner (x axis = run direction) */
 export const Streaks: React.FC<{p: V3; dir: 1 | -1; len?: number}> = ({p, dir, len = 3.2}) => (
   <group position={p}>{[0.35, 0.8, 1.2, 0.55, 1.05].map((y, i) => <mesh key={i} position={[-dir * (len / 2 + 0.3 * i), y, (i - 2) * 0.12]}><boxGeometry args={[len - i * 0.35, 0.025, 0.02]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.55} toneMapped={false} /></mesh>)}</group>);
+
+// ------------------------------------------------------------ THE BLACK BUS (2026-12-15, "The Black Bus")
+/** Black bus lying along x, nose toward +x, the +z side is a cut-away: a dark glass panel (`open` 0 = shut, 1 = slid away) hides the riders.
+ *  p = centre of the floor on the ground. Floor of the passengers = BUS_FLOOR. Headlights glare toward +x. */
+export const BUS_L = 9.6, BUS_W = 2.6, BUS_H = 3.0, BUS_FLOOR = 0.58;
+export const Bus: React.FC<{p: V3; open?: number; lit?: number; lights?: number; wheel?: number}> = ({p, open = 0, lit = 0, lights = 1, wheel = 0}) => {
+  const body = useMemo(() => mat('#15171c', 0.35, 0.25), []), trim = useMemo(() => mat('#2a2d36', 0.5, 0.1), []);
+  const glass = useMemo(() => new THREE.MeshStandardMaterial({color: '#07090d', roughness: 0.08, metalness: 0.5, transparent: true, opacity: 0.97}), []);
+  const inside = useMemo(() => mat('#9aa59a', 0.8), []), seat = useMemo(() => mat('#5b3a3a', 0.8), []);
+  const L = BUS_L, W = BUS_W, H = BUS_H, F = BUS_FLOOR;
+  const gk = Math.max(0.001, 1 - open);                          // glass panel scale along x (it slides back toward the tail)
+  const box = (x: number, y: number, z: number, w: number, h: number, d: number, m: THREE.Material, cast = true) =>
+    <mesh position={[x, y, z]} castShadow={cast} receiveShadow><boxGeometry args={[w, h, d]} /><primitive object={m} attach="material" /></mesh>;
+  return (<group position={p}>
+    {box(0, 0.3, 0, L, 0.6, W - 0.1, body)}                                    {/* underbody */}
+    {box(0, F, 0, L - 0.2, 0.1, W - 0.2, inside, false)}                       {/* passenger floor */}
+    {box(0, (F + H) / 2, -W / 2 + 0.07, L, H - F, 0.14, body)}                 {/* far wall (houses side) */}
+    {box(-L / 2 + 0.07, (F + H) / 2, 0, 0.14, H - F, W, body)}                 {/* tail wall */}
+    {box(L / 2 - 0.07, 0.95, 0, 0.14, 0.7, W, body)}                           {/* nose */}
+    {box(L / 2 - 0.07, 2.2, 0, 0.14, 1.6, W - 0.2, glass)}                     {/* windscreen */}
+    {box(0, H, 0, L + 0.1, 0.18, W + 0.1, trim)}                               {/* roof */}
+    {[-4.6, -3.0, -1.4, 0.2, 1.8, 3.4, 4.7].map((x) => box(x, (F + H) / 2, W / 2 - 0.05, 0.14, H - F, 0.14, trim))}   {/* posts of the cut-away */}
+    {box(0, F + 0.55, -W / 2 + 0.45, L - 1.6, 0.1, 0.5, seat, false)}          {/* bench on the far wall */}
+    {box(0, F + 0.95, -W / 2 + 0.2, L - 1.6, 0.8, 0.1, seat, false)}
+    {/* the dark glass panel on the cut-away side */}
+    <mesh position={[-L / 2 + 0.1 + (L - 0.2) * gk / 2, (F + H) / 2, W / 2]} scale={[gk, 1, 1]} visible={open < 0.995}><boxGeometry args={[L - 0.2, H - F, 0.05]} /><primitive object={glass} attach="material" /></mesh>
+    {/* wheels */}
+    {[-3.1, 3.2].flatMap((x) => [-1, 1].map((s) => <mesh key={x + ':' + s} position={[x, 0.55, s * (W / 2 - 0.02)]} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.55, 0.55, 0.34, 20]} /><meshStandardMaterial color="#0a0a0c" roughness={0.9} /></mesh>))}
+    {/* headlights + a cold glare on the road ahead */}
+    {[-0.8, 0.8].map((z) => <mesh key={z} position={[L / 2 + 0.02, 0.9, z]}><sphereGeometry args={[0.2, 14, 10]} /><meshBasicMaterial color={new THREE.Color('#fff4d0').multiplyScalar(2 + 4 * lights)} toneMapped={false} /></mesh>)}
+    <pointLight position={[L / 2 + 1.2, 1.1, 0]} intensity={34 * lights} distance={11} decay={1.5} color="#fff1cf" />
+    <pointLight position={[L / 2 + 3.4, 0.8, 0]} intensity={12 * lights} distance={9} decay={1.5} color="#dfe8ff" />
+    {/* tail lights, destination sign */}
+    {[-0.9, 0.9].map((z) => <mesh key={z} position={[-L / 2 - 0.02, 0.95, z]}><boxGeometry args={[0.05, 0.22, 0.4]} /><meshBasicMaterial color={new THREE.Color('#ff2a1a').multiplyScalar(2.4)} toneMapped={false} /></mesh>)}
+    <mesh position={[L / 2 - 0.03, 3.0 - 0.28, 0]}><boxGeometry args={[0.06, 0.3, 1.5]} /><meshBasicMaterial color={new THREE.Color('#ff2a1a').multiplyScalar(2)} toneMapped={false} /></mesh>
+    {/* inside light: cold, a little green (it is the only light in the cabin) */}
+    <pointLight position={[0, 2.6, 0.2]} intensity={16 + 14 * lit} distance={8} decay={1.5} color="#cfe8d8" />
+    <pointLight position={[L / 2 - 1.2, 2.3, 0.2]} intensity={6 * lit} distance={5} decay={1.5} color="#cfe8d8" />
+    {/* steering wheel at the driver's place (x = L/2 - 0.7) */}
+    <group position={[L / 2 - 0.65, 1.25, 0.1]} rotation={[0, 0, 0.5]}><group rotation={[0, 0, wheel]}><mesh rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.22, 0.03, 8, 20]} /><meshStandardMaterial color="#111" roughness={0.6} /></mesh></group></group>
+  </group>);
+};

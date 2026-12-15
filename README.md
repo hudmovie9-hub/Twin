@@ -42,3 +42,8 @@ Mac: `render.command` does the same with menus.
 - Joined-hands finale: the free arms hang down instead of a T-pose.
 - Workflow audio mix uses `volume=2` (works on older ffmpeg).
 Not done yet: exact Whisper caption timings, shorter cuts (~0.8 s), music licence swap.
+
+## 06 The Black Bus (v1)
+Horror short, 48.9 s, slow zoom on every shot. Folder: `src/videos/06_black_bus`. Voice + dark drone bed in `public/bus/`.
+Render: Actions -> "Render Black Bus" (runs on every push; or Run workflow -> Preview / Video). Download the artifact `final-video`.
+Caption word timings are approximate (no Whisper model offline); the drone bed is synthesised, so there is no music licence to worry about.

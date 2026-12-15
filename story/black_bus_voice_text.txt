@@ -1,0 +1,57 @@
+THE BLACK BUS - voice text (17 lines)
+In this town, everyone has a number floating above their head.
+It's the days until the black bus comes for you.
+Nobody can see their own.
+Last year, Mr. Greene's daughter hit zero. He stood in front of the bus to save her.
+The bus took him instead. Her number disappeared.
+Me? I'm Milo. My little sister Lily's number is three.
+I hid every clock. Her number said two.
+On day zero, I stood in front of the bus.
+The doors opened. Every seat was full. Every face was turned to me.
+Lily's number vanished.
+And in the window, I finally saw mine.
+The bus doesn't want the number. It wants whoever steps in.
+Mr. Greene let go of the wheel. Thank you. Then he was gone.
+The doors closed. Lily pressed her hands against the glass.
+Now I drive. Every night. Looking for the next zero.
+If you ever see a number above someone's head...
+Don't save them. Please. I'm so tired of driving.
+
+SHOT STARTS (s)
+  0.00  town
+  1.37  town_2
+  2.89  bus
+  4.21  bus_2
+  4.99  nonum
+  5.89  nonum_2
+  6.88  greene
+  9.29  greene_2
+ 10.90  greene_3
+ 11.56  took
+ 12.89  took_2
+ 15.42  lily
+ 16.49  lily_2
+ 17.22  clock
+ 18.61  clock_2
+ 19.70  zero
+ 20.32  zero_2
+ 21.96  riders
+ 22.68  riders_2
+ 23.82  riders_3
+ 25.53  vanish
+ 26.84  mine
+ 27.96  mine_2
+ 30.40  wants
+ 32.00  wants_2
+ 33.18  gone
+ 34.35  gone_2
+ 35.17  gone_3
+ 36.01  glass
+ 36.69  glass_2
+ 38.74  drive
+ 39.29  drive_2
+ 41.76  ahead
+ 42.70  ahead_2
+ 44.83  step
+ 45.82  step_2
+ 46.63  step_3
