@@ -47,13 +47,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: sudo apt-get update && sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libcups2 ffmpeg
+      - run: sudo apt-get update && sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libcups2 ffmpeg python3-numpy
       - run: npm install --no-audit --no-fund
-      - name: Render frames ${{ matrix.range }}
+      - name: Render frames ${{ matrix.range }} (one frame at a time; re-render if a black box shows up)
         run: |
           mkdir -p out
           COMP=$([ "${{ github.event.inputs.size }}" = "full" ] && echo Video || echo Preview)
-          npx remotion render src/index.ts $COMP out/chunk_${{ matrix.id }}.mp4 --frames=${{ matrix.range }} --muted --gl=swangle --concurrency=2 --timeout=600000
+          for attempt in 1 2 3; do
+            npx remotion render src/index.ts $COMP out/chunk_${{ matrix.id }}.mp4 --frames=${{ matrix.range }} --muted --gl=swangle --concurrency=1 --timeout=600000
+            if python3 scripts/check_black.py out/chunk_${{ matrix.id }}.mp4; then break; fi
+            echo "black box found, attempt $attempt - rendering this part again"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.id }}
@@ -86,6 +90,7 @@ jobs:
         run: |
           mkdir -p qa
           python3 scripts/qa_video.py final.mp4 --sheet qa/sheet.jpg | tee qa/qa_report.txt
+          python3 scripts/check_black.py final.mp4 | tee -a qa/qa_report.txt || true
       - uses: actions/upload-artifact@v4
         with:
           name: final-video
