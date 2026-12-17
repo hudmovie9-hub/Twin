@@ -1,0 +1,54 @@
+name: Render swing
+on:
+  push:
+    branches: [swing]
+  workflow_dispatch:
+env:
+  VIDEO: 05_empty_swing
+jobs:
+  part:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 0, frames: 0-198}
+          - {n: 1, frames: 199-397}
+          - {n: 2, frames: 398-596}
+          - {n: 3, frames: 597-795}
+          - {n: 4, frames: 796-994}
+          - {n: 5, frames: 995-1193}
+          - {n: 6, frames: 1194-1392}
+          - {n: 7, frames: 1393-1591}
+          - {n: 8, frames: 1592-1790}
+          - {n: 9, frames: 1791-1986}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - run: npx remotion browser ensure
+      - run: npx remotion render src/index.ts Clip out/part${{ matrix.n }}.mp4 --frames=${{ matrix.frames }} --muted --concurrency=1 --gl=swangle --timeout=240000
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part${{ matrix.n }}', path: 'out/part${{ matrix.n }}.mp4'}
+  join:
+    needs: part
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: parts, merge-multiple: true}
+      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: |
+          for i in 0 1 2 3 4 5 6 7 8 9; do echo "file 'parts/part$i.mp4'"; done > list.txt
+          ffmpeg -f concat -safe 0 -i list.txt -i voice.mp3 -map 0:v -map 1:a -c:v copy -c:a aac empty_swing.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: empty_swing_video, path: empty_swing.mp4}
+      - name: Save the video on branch swing-renders
+        run: |
+          mkdir pub && cp empty_swing.mp4 pub/ && cd pub && git init -q -b swing-renders
+          git config user.name github-actions && git config user.email actions@github.com
+          git add -A && git commit -q -m "render" && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" swing-renders
