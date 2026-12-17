@@ -1,0 +1,6 @@
+video final.mp4: 35.9s, ~46 shots, avg shot 0.8s (reference style 3-4.5 s), mean brightness 100/255
+  FLAG  9.25- 9.50s  ORANGE DOME: 46% of the frame is one saturated colour (an effect is covering the lens)
+  FLAG 15.75-16.00s  PURPLE DOME: 54% of the frame is one saturated colour (an effect is covering the lens)
+  NOTE: shots are shorter than the reference style (cuts every <2 s feel frantic)
+contact sheet qa/sheet.jpg
+BAD_FRAMES []
