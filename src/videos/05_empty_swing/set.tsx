@@ -8,6 +8,7 @@ import {PLACES, type Kit} from './places';
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};
 export const useSetData = () => useMats();
 type P = {d: Mats; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
+let FRAME = 0;   // current frame, set once per frame in SetAfter (drives the ambient micro-motion)
 const cache: Record<string, THREE.Texture> = {};
 /** painted micro texture per base colour: brick, wood grain or speckled plaster */
 const skin = (c: string, sx: number, sy: number) => { const key = c + sx.toFixed(1) + '_' + sy.toFixed(1); if (cache[key]) return cache[key];
@@ -23,7 +24,7 @@ const Box = ({p, s, c, r = 0}: {p: [number, number, number]; s: [number, number,
 const sign = () => { const c = document.createElement('canvas'); c.width = 1024; c.height = 160; const g = c.getContext('2d')!;
   g.fillStyle = '#f4efe2'; g.fillRect(0, 0, 1024, 160); g.fillStyle = '#7a2320'; g.font = 'bold 84px sans-serif'; g.textAlign = 'center'; g.fillText('HILLSIDE SCHOOL', 512, 112);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
-const Tree = ({x, z}: {x: number; z: number}) => (<group position={[x, 0, z]}><Box p={[0, 1, 0]} s={[0.3, 2, 0.3]} c="#6b4429" />
+const Tree = ({x, z}: {x: number; z: number}) => (<group position={[x, 0, z]} rotation={[Math.sin(FRAME / 53 + x) * 0.006, 0, Math.sin(FRAME / 41 + x * 1.7) * 0.012]}><Box p={[0, 1, 0]} s={[0.3, 2, 0.3]} c="#6b4429" />
   {Array.from({length: 190}, (_, k) => { const u = Math.sin(k * 12.9) * 43758.5, v = Math.sin(k * 78.2) * 24634.6, q = u - Math.floor(u), e = Math.acos(1 - 2 * (v - Math.floor(v))), az = q * 6.283, r = 0.75 + 0.3 * ((k * 7) % 10) / 10;
     return <mesh key={k} position={[r * Math.sin(e) * Math.cos(az), 2.55 + r * 0.8 * Math.cos(e), r * Math.sin(e) * Math.sin(az)]} rotation={[q, az, e]} castShadow><icosahedronGeometry args={[0.24, 0]} /><meshStandardMaterial color={['#3f8a35', '#55a23c', '#76b844'][k % 3]} flatShading /></mesh>; })}</group>);
 
@@ -51,7 +52,7 @@ const House = ({x, z, w, h, c, i}: {x: number; z: number; w: number; h: number; 
   <Box p={[0, 1.45, 1.05]} s={[w * 0.8, 0.1, 0.55]} c={i % 2 ? '#d8463c' : '#2f7f86'} />
 </group>);
 const Town = () => { const sky = React.useMemo(skyTex, []), cob = React.useMemo(cobbleTex, []); return (<>
-  <mesh><sphereGeometry args={[120, 48, 32]} /><meshBasicMaterial map={sky} side={THREE.BackSide} fog={false} toneMapped={false} /></mesh>
+  <mesh rotation={[0, FRAME * 0.00035, 0]}><sphereGeometry args={[120, 48, 32]} /><meshBasicMaterial map={sky} side={THREE.BackSide} fog={false} toneMapped={false} /></mesh>
   <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[40, 30]} /><meshStandardMaterial map={cob} roughness={0.8} /></mesh>
   {['#e8b04b', '#d96f52', '#e9dcc0', '#8fae7a'].map((c, i) => <House key={'l' + i} i={i} c={c} x={-17 + i * 3.5} z={-7.5} w={3.3} h={4.4 + rand(i) * 1.4} />)}
   {['#d98f6a', '#efd58a', '#b9c7d8', '#c9604a'].map((c, i) => <House key={'r' + i} i={i + 1} c={c} x={7 + i * 3.5} z={-7.5} w={3.3} h={4.4 + rand(i + 7) * 1.4} />)}
@@ -61,7 +62,7 @@ const glowTex = () => canvas(256, 256, (g) => { const r = g.createRadialGradient
 const Glow = ({p, s, o, tex}: {p: [number, number, number]; s: number; o: number; tex: THREE.Texture}) => (<sprite position={p} scale={[s, s, 1]}><spriteMaterial map={tex} transparent opacity={o} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} /></sprite>);
 const Details = () => { const tex = React.useMemo(glowTex, []); return (<>
   <Glow p={[9, 8.5, -12]} s={14} o={0.95} tex={tex} /><Glow p={[5.5, 5.5, -6]} s={7} o={0.28} tex={tex} />
-  {[-4.6, 3.1].map((x) => <Glow key={x} p={[x, 2.7, -1.6]} s={1.1} o={0.5} tex={tex} />)}
+  {[-4.6, 3.1].map((x) => <Glow key={x} p={[x, 2.7, -1.6]} s={1.1 + Math.sin(FRAME * 0.9 + x) * 0.04} o={0.5 + Math.sin(FRAME * 0.37 + x * 3) * 0.07 + Math.sin(FRAME * 1.9 + x) * 0.03} tex={tex} />)}
   {[[-6.5, 4.6, -5.5, 6.5, 4.9, -5.5], [-9, 4.2, -3, -3, 3.9, -7]].map(([x0, y0, z0, x1, y1, z1], j) => Array.from({length: 26}, (_, k) => { const u = k / 25; return <mesh key={j + '_' + k} position={[x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - Math.sin(u * Math.PI) * 0.6, z0 + (z1 - z0) * u]} rotation={[Math.PI, 0.6, 0]}><coneGeometry args={[0.13, 0.3, 3]} /><meshStandardMaterial color={['#e2463c', '#ffd24a', '#2f86c0', '#f6efe0'][k % 4]} /></mesh>; }))}
   {[[-5.2, -3.4], [5.3, -2.6]].map(([x, z]) => <group key={x} position={[x, 0, z]}>{[0.45, 0.55].map((y, i) => <Box key={y} p={[0, y, i * 0.2]} s={[1.7, 0.07, 0.17]} c="#9a6236" />)}<Box p={[0, 0.85, -0.14]} s={[1.7, 0.2, 0.06]} c="#9a6236" />{[-0.7, 0.7].map((l) => <Box key={l} p={[l, 0.27, 0.08]} s={[0.1, 0.55, 0.42]} c="#33333b" />)}</group>)}
   {Array.from({length: 240}, (_, k) => <mesh key={'f' + k} position={[(rand(k) - 0.5) * 13, 0.03, (rand(k + 500) - 0.45) * 8]} rotation={[-Math.PI / 2, 0, rand(k + 9) * 6]}><circleGeometry args={[0.035 + rand(k + 3) * 0.05, 5]} /><meshStandardMaterial color={['#e0a52e', '#c8642a', '#7da338'][k % 3]} side={THREE.DoubleSide} /></mesh>)}
@@ -94,6 +95,19 @@ const Shadows = ({f}: {f: number}) => { const g = Math.min(1, f / 40); return (<
     const curve = new THREE.CatmullRomCurve3([[0, 0, 0], [Math.sin(a) * L * 0.45, Math.cos(a) * L * 0.4 + 0.2, -0.1], [Math.sin(a) * L * 0.85 + w, Math.cos(a) * L * 0.8 + 0.3, -0.1], [Math.sin(a) * L - w, Math.cos(a) * L + 0.55, 0]].map((v) => new THREE.Vector3(...(v as [number, number, number]))));
     return Array.from({length: 22}, (_, k) => <mesh key={i + '_' + k} position={curve.getPoint(k / 21)}><sphereGeometry args={[0.04 + 0.17 * Math.sin((k / 21) * 2.9) * g, 10, 8]} /><meshBasicMaterial color={k > 16 ? '#8b2bd1' : '#1b0a2e'} transparent opacity={0.92} /></mesh>); })}
 </group>); };
+
+/** micro motion, all driven by the frame number: drifting leaves, sunlit dust motes, a few butterflies */
+const Ambient = ({f}: {f: number}) => (<>
+  {Array.from({length: 42}, (_, k) => {
+    const sp = 0.35 + rand(k + 11) * 0.5, cyc = 7 + rand(k + 21) * 6, ph = rand(k + 31) * cyc, t = ((f / 30) * 1 + ph) % cyc, u = t / cyc;
+    const x = -9 + ((rand(k + 41) * 18 + (f / 30) * sp * 1.1) % 18), y = 6.2 - u * 6.1 + Math.sin(t * 2 + k) * 0.12, z = -6 + rand(k + 51) * 9 + Math.sin(t * 1.3 + k) * 0.5;
+    return <mesh key={'lf' + k} position={[x, Math.max(0.03, y), z]} rotation={[t * 2.1 + k, t * 1.4, t * 3.3]} scale={[1, 1, 0.2]}><circleGeometry args={[0.07 + rand(k + 61) * 0.05, 5]} /><meshBasicMaterial color={k % 3 ? '#d98a3d' : '#a8b84a'} side={THREE.DoubleSide} /></mesh>; })}
+  {Array.from({length: 70}, (_, k) => {
+    const t = f / 30, x = (rand(k + 71) - 0.5) * 14 + Math.sin(t * 0.5 + k) * 0.4, y = 0.4 + rand(k + 81) * 4.2 + Math.sin(t * 0.8 + k * 2) * 0.25, z = -6 + rand(k + 91) * 11 + Math.cos(t * 0.4 + k) * 0.4;
+    return <mesh key={'dm' + k} position={[x, y, z]}><sphereGeometry args={[0.012 + rand(k + 101) * 0.014, 6, 5]} /><meshBasicMaterial color="#fff2c4" transparent opacity={0.35 + 0.35 * Math.sin(t * 2 + k * 5) ** 2} depthWrite={false} /></mesh>; })}
+  {[0, 1, 2].map((k) => { const t = f / 30 + k * 4.3, x = Math.sin(t * 0.37 + k * 2) * 4.5, z = -3 + Math.cos(t * 0.29 + k) * 2.2, y = 1.1 + Math.sin(t * 0.8 + k) * 0.4, flap = Math.sin(f * 1.3 + k) * 0.9;
+    return <group key={'bf' + k} position={[x, y, z]} rotation={[0, t * 0.37 + k * 2 + Math.PI / 2, 0]}>{[-1, 1].map((sd) => <mesh key={sd} position={[0, 0, sd * 0.05]} rotation={[sd * (0.5 + flap), 0, 0]}><planeGeometry args={[0.11, 0.08]} /><meshBasicMaterial color={k % 2 ? '#f5c34a' : '#f4f4f0'} side={THREE.DoubleSide} /></mesh>)}</group>; })}
+</>);
 export const SetBefore: React.FC<P> = () => null;
 const KIT: Kit = {School, Box, House, Tree, Town, Details, Micro, Chain, Shadows, canvas, rand, signOf};
-export const SetAfter: React.FC<P> = ({f}) => <PLACES f={f} k={KIT} />;
+export const SetAfter: React.FC<P> = ({f}) => { FRAME = f; return <><PLACES f={f} k={KIT} /><Ambient f={f} /></>; };

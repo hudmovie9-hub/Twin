@@ -17,6 +17,7 @@ import {camAt, applyCam, flashAt, Cam} from '../camera/camera';
 import {Character, setCharTint} from '../chars/rig';
 import {setFaceLight, sunOffset} from '../chars/faceLight';   // engine v2: face light (no-op in the lite tier)
 import {WORDS, CAPS} from '@story/timeline';
+import * as TL from '@story/timeline';
 import {INTERIOR} from '@story/look';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 import {moodAt} from '../kits/grocery/store';
@@ -180,7 +181,7 @@ export const Video: React.FC = () => {
   return <Inner f={warp(f / 30) * 30} rt={f / 30} width={width} height={height} />;
 };
 const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = ({f, rt, width, height}) => {
-  const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
+  const d = useSetData(), st = stage(f), cc0 = camAt(rt), hh = (TL as any).HANDHELD ?? 0, cc = hh ? {...cc0, p: cc0.p.clone().add(new THREE.Vector3(Math.sin(f * 0.11) * hh, Math.sin(f * 0.083 + 1) * hh * 0.7, Math.cos(f * 0.07) * hh * 0.5))} : cc0, cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
   const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
   setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2
@@ -204,6 +205,8 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       </ThreeCanvas>
       </div>
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
+      {((TL as any).VIGNETTE ?? 0) > 0 && <AbsoluteFill style={{background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,${(TL as any).VIGNETTE}) 100%)`}} />}
+      {((TL as any).FADE_IN ?? 0) > 0 && rt < (TL as any).FADE_IN && <AbsoluteFill style={{backgroundColor: '#000', opacity: 1 - rt / (TL as any).FADE_IN}} />}
       <Caption f={f} width={width} height={height} />
     </AbsoluteFill>
   );

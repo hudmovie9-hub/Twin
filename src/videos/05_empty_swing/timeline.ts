@@ -9,3 +9,6 @@ export const END_REAL = 66.23;
 export const VOICE_END = 66.23;
 export const WARP: [number, number][] = [[0, 0], [66.23, 66.23]];
 export const warp = (t: number) => t;
+export const FADE_IN = 0.5;      // fade up from black (s)
+export const VIGNETTE = 0.38;    // soft dark edges
+export const HANDHELD = 0.012;   // tiny camera breathing (world units)
