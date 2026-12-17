@@ -19,7 +19,7 @@ export const V5 = V4 || X('v5');
 
 /** time of day / light setup per story beat (todAt): day street, golden-hour street (later beats), practical-lit workshop interior */
 /** indoor (ENGINE v1.1): daylight interior (the grocery) - day rig, calmer colour so teal/blue tiles and shelves do not clip */
-export type Tod = 'day' | 'golden' | 'workshop' | 'indoor' | 'roblox' | 'rbxsoft' | 'rbxnight' | 'rbxkitchen' | 'rbxdayin' | 'rbxday' | 'rbxhouse';
+export type Tod = 'day' | 'golden' | 'workshop' | 'indoor' | 'roblox' | 'rbxsoft' | 'rbxnight' | 'rbxkitchen' | 'rbxdayin' | 'rbxday' | 'rbxhouse' | 'rbxgold' | 'rbxgoldin' | 'rbxnightink';
 
 /** soft 5-step toon ramp (linear filtered): deep, slightly cool core shadow -> clean white. Replaces v3 `ramp` (0.47/0.75/1.0 nearest). */
 export const LOOK_RAMP = (() => {
@@ -342,3 +342,19 @@ LOOK_BG.rbxhouse = '#cfe2f6';
 LOOK_GRADE.rbxhouse = {ky: [0.0, 0.055, 0.18, 0.44, 0.72, 0.895, 0.985], sat: [1.04, 1.1, 1.0], tintS: [0.004, -0.004], tintM: [0.003, 0.0], tintH: [-0.004, 0.006], vig: [0.18, 0.42]};
 if (LOOK_COLOUR) LOOK_COLOUR.rbxhouse = {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.0, 0.0, 0.0, 0.0], hue2: [0.0, 0.95]};
 (LOOK_POST as any).rbxhouse = {ink: false, noise: 0.008, bloomI: 0.06, bloomT: 0.97, dof: 1.25, ao: XV('hao', 0.6)};
+
+// ---- LEGEND reference pass (2026-12-16, from "Bro thinks he's Son Goku": golden-hour backlit sun, saturation ~0.46, warm lamp interiors, thick ink outlines) ----
+// rbxgold = rbxsoft with a low warm backlight sun, richer colour, stronger bloom and the ink outline pass ON. rbxgoldin = rbxhouse (his room), warmer + ink. rbxnightink = rbxnight + ink.
+{
+  const T = (x: any) => x as any, clone = (src: string, dst: string, o: {light?: any; fog?: any; tint?: string; halo?: any; bg?: string; grade?: any; colour?: any; post?: any}) => {
+    T(LOOK_LIGHT)[dst] = {...T(LOOK_LIGHT)[src], ...(o.light || {})}; T(LOOK_FOG)[dst] = {...T(LOOK_FOG)[src], ...(o.fog || {})}; T(LOOK_SKY)[dst] = T(LOOK_SKY)[src];
+    T(LOOK_CHAR_TINT)[dst] = o.tint ?? T(LOOK_CHAR_TINT)[src]; T(LOOK_HALO)[dst] = {...T(LOOK_HALO)[src], ...(o.halo || {})}; T(LOOK_BG)[dst] = o.bg ?? T(LOOK_BG)[src];
+    T(LOOK_GRADE)[dst] = {...T(LOOK_GRADE)[src], ...(o.grade || {})}; if (LOOK_COLOUR) T(LOOK_COLOUR)[dst] = {...T(LOOK_COLOUR)[src], ...(o.colour || {})};
+    T(LOOK_POST)[dst] = {...T(LOOK_POST)[src], ink: true, ...(o.post || {})};
+  };
+  clone('rbxsoft', 'rbxgold', {light: {sun: '#ffcf8a', sunI: 5.4, sunOff: [-9, 5.2, -8], skyFill: '#ffe9cc', groundFill: '#f1d3a6', hemiI: 1.35, amb: '#fff0dc', ambI: 0.38, rim: '#ffe2b0', rimI: 1.1, bounce: '#ffb15c', bounceI: 0.5},
+    fog: {color: '#f7dfba', near: 55, far: 230}, tint: '#fff3e0', bg: '#f6dfbd', halo: {color: '#ffd9a0'},
+    grade: {sat: [1.05, 1.25, 1.08], tintS: [0.012, -0.012], tintM: [0.01, -0.004], tintH: [0.006, -0.012], vig: [0.16, 0.42]}, colour: {vib: [0.0, 0.14, 0.4, 0.6]}, post: {bloomI: 0.55, bloomT: 0.8}});
+  clone('rbxhouse', 'rbxgoldin', {light: {sun: '#ffd6a0', bounce: '#ffb15c', bounceI: 0.55}, grade: {sat: [1.06, 1.22, 1.05]}, post: {bloomI: 0.5, bloomT: 0.82}});
+  clone('rbxnight', 'rbxnightink', {grade: {sat: [1.05, 1.18, 1.05]}});
+}

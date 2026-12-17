@@ -163,8 +163,8 @@ const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width
   const k = width / 1080;
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: height * 0.703, transform: 'translateY(-50%)', textAlign: 'center',
-      fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: 74 * k, lineHeight: 1.1, color: '#fff', letterSpacing: 0.5 * k,
-      WebkitTextStroke: `${11 * k}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${4 * k}px 0 rgba(0,0,0,.5)`, padding: `0 ${50 * k}px`}}>{txt}</div>
+      fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: 104 * k, lineHeight: 1.1, color: '#fff', letterSpacing: 0.5 * k,
+      WebkitTextStroke: `${15 * k}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${4 * k}px 0 rgba(0,0,0,.5)`, padding: `0 ${50 * k}px`}}>{txt}</div>
   );
 };
 

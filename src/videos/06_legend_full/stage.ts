@@ -53,16 +53,16 @@ export function ENTRIES(f: number): Entry[] {
   const rx = ROOM_P[0], rz = ROOM_P[2];
   const gold = t >= BEAT.gold;
   if (t < BEAT.off) {   // NEW: planted in the hook: the one boy with no power, standing still among the crowd that sparks around him
-    out.push({id: 'hero', crowd: false, kind: 0, pw: 0, fall: 0, c: {who: 'kid', p: [-4, 0, 5.9], ry: 0.15, expr: t < 2 ? 'neutral' : 'sad', ...idle}});
+    out.push({id: 'hero', crowd: false, kind: 0, pw: 0, fall: 0, c: {who: 'kid', p: [-4, 0, 5.9], ry: 0.15, expr: t < 2 ? 'neutral' : t < 5 ? 'sad' : t < 8.5 ? 'worried' : 'sad', ...idle}});
   } else if (t >= BEAT.off && t < BEAT.enemy) {   // in his room: looks out, then at his empty hands, a gold spark
     const hands = (t > 10.4 && t < BEAT.enemy) ? {...LOOKHANDS, k: sm(10.4, 11.1, t) * (1 - sm(BEAT.enemy - 0.4, BEAT.enemy, t))} : undefined;
-    out.push({id: 'hero', crowd: false, kind: 0, pw: 0, fall: 0, c: {who: 'kid', p: [rx - 4.6, 0, rz - 1.8], ry: 0, expr: t < 10.4 ? 'neutral' : t < 14.2 ? 'sad' : 'worried', nod: 0.55 * sm(10.4, 11.1, t) * (1 - sm(13.6, 14.4, t)), hands, ...idle}});
+    out.push({id: 'hero', crowd: false, kind: 0, pw: 0, fall: 0, c: {who: 'kid', p: [rx - 4.6, 0, rz - 1.8], ry: 0, expr: t < 10.4 ? 'neutral' : t < 12.6 ? 'sad' : t < 14.2 ? 'worried' : t < 15.0 ? 'wow' : t < 15.55 ? 'smile' : 'scared', nod: 0.55 * sm(10.4, 11.1, t) * (1 - sm(13.6, 14.4, t)), hands, ...idle}});
   } else if (t >= BEAT.destroyed && t < BEAT.dark) {   // the yard: beside his mother, then bowed over her
     const bow = sm(22.3, 22.8, t) * (1 - sm(BEAT.butThen, 26.0, t));
-    out.push({id: 'hero', crowd: false, kind: 0, pw: 0, fall: 0, c: {who: 'kid', p: [YARD[0] - 1.3, 0, YARD[2]], ry: Math.PI / 2 - 0.4 * (1 - sm(22.3, 22.9, t)), expr: t < BEAT.mom ? 'scared' : t < BEAT.butThen ? 'sad' : 'angry', nod: 0.7 * bow, lean: 0.55 * bow, armBend: 0.5 * bow, ...idle}});
+    out.push({id: 'hero', crowd: false, kind: 0, pw: 0, fall: 0, c: {who: 'kid', p: [YARD[0] - 1.3, 0, YARD[2]], ry: Math.PI / 2 - 0.4 * (1 - sm(22.3, 22.9, t)), expr: t < BEAT.mom ? 'scared' : t < BEAT.mom + 0.9 ? 'wow' : t < BEAT.butThen ? 'sad' : 'sleep', nod: 0.7 * bow, lean: 0.55 * bow, armBend: 0.5 * bow, ...idle}});
   } else if (t >= BEAT.dark) {   // the burning road: he rises, turns gold, floats
     const lift = t >= BEAT.moment ? 0.35 * sm(BEAT.moment, BEAT.title + 0.4, t) : 0;
-    out.push({id: 'hero', crowd: false, kind: 0, pw: 0, fall: 0, c: {who: gold ? 'kidgold' : 'kid', p: [ROAD[0], lift, ROAD[2]], ry: Math.PI, expr: 'angry', ...idle}});
+    out.push({id: 'hero', crowd: false, kind: 0, pw: 0, fall: 0, c: {who: gold ? 'kidgold' : 'kid', p: [ROAD[0], lift, ROAD[2]], ry: Math.PI, expr: t < BEAT.shake ? 'sleep' : t < BEAT.rise ? 'worried' : t < BEAT.moment ? 'angry' : t < BEAT.title ? 'wow' : 'grin', ...idle}});
   }
   // ---- his mom: the yard, killed at 21.1 ----
   if (t >= BEAT.destroyed && t < BEAT.dark) out.push({id: 'mom', crowd: false, kind: 0, pw: 0, fall: fallOf(BEAT.mom + 0.15, t), c: {who: 'mom', p: YARD, ry: Math.PI / 2, expr: t < BEAT.mom ? 'worried' : 'sad', ...idle}});

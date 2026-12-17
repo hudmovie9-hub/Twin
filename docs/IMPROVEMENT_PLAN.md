@@ -27,3 +27,26 @@ Reviewed: `1000001837.mp4` (540x960, 35.9 s, preview size). Automatic QA flagged
 - Larger captions with one yellow key word per line.
 - Real Whisper timings, then re-check the lip-free caption sync.
 - Final 1080x1920 render with the QA report clean.
+
+---
+# Reference pass (2026-12-16): "Bro thinks he's Son Goku" (151 s, 960x720)
+
+Measured on the reference: 95 cuts, 1.6 s average shot (2.1 s calm, 0.9 s at the end), saturation 0.46, warm +0.10, brightness 0.43 (0.16-0.77), thick black ink outlines, huge wide-lens close-ups, one-word captions about 1.5x larger, mean loudness -16.8 dB.
+
+| Reference trait | Our project | Change made |
+|---|---|---|
+| Golden-hour, warm, backlit sun, saturation 0.46 | Soft neutral daylight, sat 0.27 | New light presets `rbxgold` (street), `rbxgoldin` (his room), warm low sun, stronger bloom, richer grade |
+| Thick black outlines on characters | Ink pass was OFF | Ink outline pass ON in the three new presets (`rbxgold`, `rbxgoldin`, `rbxnightink`) |
+| Wide-lens, in-your-face close-ups | CU/ECU at fov 30-38 (flat) | 11 close-up keys widened to fov 56-58; gates still pass |
+| Bigger bold captions | 74 px, 11 px stroke | 104 px, 15 px stroke |
+| Hot, continuous sound (-16.8 dB mean) | Mix at -16.9 dB mean, -13.9 LUFS | Already matched, unchanged |
+| 1.6 s shots, faster at the end | 26 shots, about 1.4 s | Kept (already in range). Awakening can still be sped up after you see it |
+| Foreground objects filling the lens (bread, sleeve, book) | None | Not done yet (needs new props): next round |
+| Title watermark in the hook, anime insert at the end | -- | Skipped on purpose (the anime clip is copyrighted) |
+
+Nothing here has been seen rendered. Run the GitHub workflow (preview), then send the mp4 or `qa_report.txt`.
+
+## Expressions pass (2026-12-16)
+The reference faces are very expressive (open mouths, winks, strong brows). The hero's face now follows the story beat by beat:
+hook: neutral -> sad -> worried -> sad | room: sad -> worried -> wow (he sees the spark) -> smile (a flicker of hope) -> scared | yard: scared -> wow (mother hit) -> sad -> eyes closed (sleep) for "But then..." | road: eyes closed -> worried (strain) -> angry (rising, hair) -> wow (eyes glow) -> grin (the title).
+Crowd, enemy and mom keep their existing faces (laugh / scared / angry). Next round: wink and smirk for the mocking crowd, wider mouths on the shouts.
