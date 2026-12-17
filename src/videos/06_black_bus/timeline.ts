@@ -12,3 +12,4 @@ export const END_REAL = 48.92;
 export const VOICE_END = 48.92;
 export const WARP: [number, number][] = [[0, 0], [48.92, 48.92]];
 export const warp = (t: number) => t;
+export const FADE_IN = 0.5;

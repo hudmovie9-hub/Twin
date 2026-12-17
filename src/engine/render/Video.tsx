@@ -205,6 +205,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       </ThreeCanvas>
       </div>
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
+      {((TL as any).FADE_IN ?? 0) > 0 && rt < (TL as any).FADE_IN && <AbsoluteFill style={{backgroundColor: '#000', opacity: 1 - rt / (TL as any).FADE_IN}} />}   {/* optional fade-in from black (timeline.ts: FADE_IN seconds) */}
       <Caption f={f} width={width} height={height} />
     </AbsoluteFill>
   );
