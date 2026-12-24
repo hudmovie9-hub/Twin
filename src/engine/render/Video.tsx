@@ -20,6 +20,7 @@ import {WORDS, CAPS} from '@story/timeline';
 import * as TL from '@story/timeline';
 import {INTERIOR} from '@story/look';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
+import * as STORY from '@story/set';
 import {moodAt} from '../kits/grocery/store';
 export {TOTAL};
 const plane = new THREE.PlaneGeometry(1, 1);
@@ -181,7 +182,7 @@ export const Video: React.FC = () => {
   return <Inner f={warp(f / 30) * 30} rt={f / 30} width={width} height={height} />;
 };
 const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = ({f, rt, width, height}) => {
-  const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
+  const d = useSetData(), st = stage(f), cc: Cam = (STORY as any).CAM ? (STORY as any).CAM(rt) : camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
   const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
   setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2
