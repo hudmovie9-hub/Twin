@@ -26,7 +26,12 @@ jobs:
         with: {name: final-video, path: final.mp4}
       - name: Save to the renders branch
         run: |
-          mkdir pub && cp final.mp4 pub/lies_make_you_shrink.mp4 && cd pub
-          git init -q -b lies-shrink-renders && git add . 
-          git -c user.name=render -c user.email=render@users.noreply.github.com commit -qm "Render: Lies Make You Shrink"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lies-shrink-renders
+          cp final.mp4 "$RUNNER_TEMP/final.mp4"
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git checkout --orphan lies-shrink-renders
+          git rm -rf . >/dev/null 2>&1 || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp "$RUNNER_TEMP/final.mp4" ./lies_make_you_shrink.mp4
+          git add -A
+          git commit -q -m "Render: Lies Make You Shrink"
+          git push -f origin lies-shrink-renders
