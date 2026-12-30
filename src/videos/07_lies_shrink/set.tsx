@@ -38,7 +38,7 @@ const cup = (k: number): RobloxP['hands'] => hands([0.1, 1.22, 0.2], [-0.1, 1.22
 /** white glue on both hands */
 const Glue: React.FC<{c: RobloxP}> = ({c}) => <>{(['handL', 'handR'] as const).map((n) => { const p = robloxPoint(c, n, 'local'); return [0, 1, 2].map((i) => <Ball key={n + i} p={[p[0] + (i - 1) * 0.035, p[1] - i * 0.025, p[2] + 0.07]} s={[0.028, 0.045, 0.028]} c="#ffffff" e="#ffffff" ei={0.35} />); })}</>;
 
-export const SetBefore: React.FC<Props> = ({f, cam}) => {
+const Shot: React.FC<Props> = ({f, cam}) => {
   const sh = shotAt(f), n = sh.name, t = f / 30, u = t - SHOT_REAL[n];
   const tag = (p: V3, text: string, badge = '', col = '#d8283c', s = 0.7, at = 0) => <Tag p={p} cam={cam} text={text} badge={badge} col={col} s={s} on={sm((u - at) / 0.18)} />;
   const kitchen = (node: React.ReactNode, key: V3 = [0, 1.2, 9.2]) => <><Kitchen t={t} />{node}<Light at={key} cam={cam} /></>;
@@ -155,7 +155,7 @@ export const SetBefore: React.FC<Props> = ({f, cam}) => {
     }
     case 'zero': {
       const s = lerp(0.45, 0.14, sm(u / 1.6));
-      return macro(<>{tiny(0, 0, s, {expr: 'scared'})}{tag([M[0], 1.45 * s + 0.12, 0], u < 0.6 ? '3 IN' : u < 1.2 ? '2 IN' : '1 IN', '', '#d8283c', 0.22)}</>, [0, 0.4, 0]);
+      return macro(<>{tiny(0, 0, s, {expr: 'scared'})}</>, [0, 0.4, 0]);
     }
     case 'easy': case 'truth': return macro(<>
       <C p={[M[0] - 0.55, -1.7, -1.5]} s={2.2} c={{who: 'kid', ry: 0.3, expr: 'worried', t, nod: 0.3, talk: talk(SHOT_REAL.truth, SHOT_REAL.claim, t)}} />
@@ -262,4 +262,5 @@ export const SetBefore: React.FC<Props> = ({f, cam}) => {
     default: return null;
   }
 };
+export const SetBefore: React.FC<Props> = (p) => <React.Fragment key={shotAt(p.f).name}><Shot {...p} /></React.Fragment>;
 export const SetAfter: React.FC<Props> = () => null;
