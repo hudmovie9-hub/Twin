@@ -1,0 +1,3556 @@
+{
+ "cast": {
+  "leo": "red",
+  "mia": "mia",
+  "mom": "mom",
+  "doctor": "doctor",
+  "mayor": "mayor",
+  "grandma": "grandma",
+  "sam": "jax",
+  "nina": "nora"
+ },
+ "beats": [
+  {
+   "set": "school_front",
+   "place": {
+    "leo": [
+     -2.6,
+     0.5,
+     20
+    ],
+    "mia": [
+     1.6,
+     0.8,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w1",
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "size",
+     "at": "w1",
+     "to": 0.25,
+     "dur": 1.2
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "ground",
+     "az": 10,
+     "at": 0,
+     "amount": 0.45
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "sizes": {
+    "mia": 0.72
+   },
+   "text": "In this town,"
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "sam": [
+     -3.5,
+     0,
+     25
+    ],
+    "nina": [
+     0,
+     0.8,
+     0
+    ],
+    "leo": [
+     3.5,
+     0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "sam",
+     "do": "size",
+     "at": "w0",
+     "to": 0.5,
+     "dur": 0.6
+    },
+    {
+     "who": "nina",
+     "do": "size",
+     "at": "w1",
+     "to": 0.6,
+     "dur": 0.6
+    },
+    {
+     "who": "leo",
+     "do": "size",
+     "at": "w2",
+     "to": 0.55,
+     "dur": 0.6
+    },
+    {
+     "who": "sam",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "nina",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "sam",
+      "nina",
+      "leo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "text": "lies make you shrink."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "sam": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "sam",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "sam",
+     "do": "wave",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "homework_desk",
+     "pos": [
+      2.8,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "text": "Say your homework's done when it isn't?"
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "sam": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "sam",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "sam",
+     "do": "size",
+     "at": "w2",
+     "to": 0.82,
+     "dur": 0.4
+    }
+   ],
+   "shots": [
+    {
+     "on": "sam",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "You lose an inch."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "nina": [
+     -1.6,
+     0.5,
+     40
+    ],
+    "grandma": [
+     2.2,
+     0.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "nina",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "nina",
+     "do": "nod",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "nina",
+      "grandma"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "Tell Grandma you love the sweater?"
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "nina": [
+     -1.6,
+     0.5,
+     20
+    ],
+    "grandma": [
+     2.2,
+     0.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "nina",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "nina",
+     "do": "size",
+     "at": "w0",
+     "to": 0.66,
+     "dur": 0.4
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "shots": [
+    {
+     "on": "nina",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "Two inches."
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "mayor",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      6,
+      6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": "mayor",
+     "size": "medium",
+     "height": "ground",
+     "az": 15,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    2,
+    2
+   ],
+   "text": "Our mayor made one speech."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "mayor": [
+     0.0,
+     -3.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mayor",
+     "do": "wave",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "prop:teapot",
+      "mayor"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "teapot",
+     "pos": [
+      -1.6,
+      -5.4,
+      3.05
+     ]
+    }
+   ],
+   "sizes": {
+    "mayor": 0.3
+   },
+   "z": {
+    "mayor": 3.05
+   },
+   "text": "Now he lives in a teapot."
+  },
+  {
+   "set": "driveway",
+   "place": {
+    "leo": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "I'm Leo. I'm fourteen,"
+  },
+  {
+   "set": "driveway",
+   "place": {
+    "leo": [
+     -2.0,
+     0,
+     20
+    ],
+    "mia": [
+     1.8,
+     0.4,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "point",
+     "at": "w1",
+     "xy": [
+      1.8,
+      0.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mia"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    },
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": "w3",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.72
+   },
+   "text": "and my sister Mia is six."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.4,
+     -0.6,
+     -35
+    ],
+    "mia": [
+     1.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "pencil"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mia",
+      "prop:kitchen door"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    },
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "at": "w4",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "door_marks",
+     "name": "kitchen door",
+     "pos": [
+      0.6,
+      -2.6,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "sizes": {
+    "mia": 0.72
+   },
+   "text": "Every Sunday, I mark her height on the kitchen door."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.4,
+     -0.6,
+     -35
+    ],
+    "mia": [
+     1.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "mia",
+     "do": "jump",
+     "at": "w3",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.2
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "prop:kitchen door",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -12,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "door_marks",
+     "name": "kitchen door",
+     "pos": [
+      0.6,
+      -2.6,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "sizes": {
+    "mia": 0.72
+   },
+   "text": "She has never lost a single line."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.4,
+     -0.6,
+     -35
+    ],
+    "mia": [
+     1.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": 20,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "door_marks",
+     "name": "kitchen door",
+     "pos": [
+      0.6,
+      -2.6,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "sizes": {
+    "mia": 0.72
+   },
+   "text": "Mia doesn't lie. She can't even play hide and seek."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "mia": [
+     0.6,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w2"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "ground",
+     "az": -15,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.72
+   },
+   "text": "She yells, \"I'm in here!\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.4,
+     -0.6,
+     -35
+    ],
+    "mia": [
+     1.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w2",
+     "face": "worried"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mia"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    },
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": "w4",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "door_marks",
+     "name": "kitchen door",
+     "pos": [
+      0.6,
+      -2.6,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "sizes": {
+    "mia": 0.62
+   },
+   "text": "So last Sunday, when she was two inches shorter,"
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.4,
+     -0.6,
+     -35
+    ],
+    "mia": [
+     1.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "pencil"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "door_marks",
+     "name": "kitchen door",
+     "pos": [
+      0.6,
+      -2.6,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "sizes": {
+    "mia": 0.62
+   },
+   "text": "I checked the pencil."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.4,
+     -0.6,
+     -35
+    ],
+    "mia": [
+     1.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "pencil"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "door_marks",
+     "name": "kitchen door",
+     "pos": [
+      0.6,
+      -2.6,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "sizes": {
+    "mia": 0.62
+   },
+   "text": "The pencil was fine."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -4.5,
+     -0.6,
+     -60
+    ],
+    "mia": [
+     1.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "hold",
+     "at": 0,
+     "item": "glue"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "door_marks",
+     "name": "kitchen door",
+     "pos": [
+      0.6,
+      -2.6,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "sizes": {
+    "mia": 0.62
+   },
+   "text": "Her fingers were covered in glue."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.0,
+     -0.8,
+     -70
+    ],
+    "mia": [
+     1.5,
+     -1.0,
+     55
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "leo",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      1.5,
+      -1.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "ground",
+     "az": 40,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "door_marks",
+     "name": "kitchen door",
+     "pos": [
+      0.6,
+      -2.6,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "sizes": {
+    "mia": 0.62
+   },
+   "text": "I asked why."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.4,
+     -0.6,
+     -35
+    ],
+    "mia": [
+     1.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mia",
+     "do": "look",
+     "at": "w2",
+     "turn": 30,
+     "nod": 15
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "door_marks",
+     "name": "kitchen door",
+     "pos": [
+      0.6,
+      -2.6,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "sizes": {
+    "mia": 0.62
+   },
+   "text": "She said, \"No reason.\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.4,
+     -0.6,
+     -35
+    ],
+    "mia": [
+     1.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "size",
+     "at": "w1",
+     "to": 0.5,
+     "dur": 0.35
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "prop:kitchen door",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.35,
+     "punch": "w1"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "door_marks",
+     "name": "kitchen door",
+     "pos": [
+      0.6,
+      -2.6,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "sizes": {
+    "mia": 0.62
+   },
+   "text": "And she dropped another inch."
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "leo": [
+     0,
+     0,
+     0
+    ],
+    "mia": [
+     1.5,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "prop:backpack",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "backpack",
+     "pos": [
+      1.5,
+      1.6,
+      0
+     ]
+    }
+   ],
+   "sizes": {
+    "mia": 0.42
+   },
+   "z": {
+    "mia": 0.9
+   },
+   "text": "By Monday, she fit in my backpack."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "mia": [
+     0.2,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "sleep"
+    },
+    {
+     "who": "mia",
+     "do": "size",
+     "at": 0,
+     "to": 0.22,
+     "dur": 0.01
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:shoe",
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "at": 0,
+     "amount": 0.45
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "shoe",
+     "pos": [
+      0.2,
+      -1.0,
+      0
+     ]
+    }
+   ],
+   "sizes": {
+    "mia": 0.22
+   },
+   "z": {
+    "mia": 0.55
+   },
+   "text": "By Tuesday, she was sleeping in my shoe."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": 0,
+     "amount": 0.35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "Mom was crying."
+  },
+  {
+   "set": "doctor_office",
+   "place": {
+    "doctor": [
+     -2.0,
+     0.5,
+     25
+    ],
+    "mom": [
+     3.0,
+     0.5,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "doctor",
+     "do": "hold",
+     "at": 0,
+     "item": "magnifier"
+    },
+    {
+     "who": "doctor",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": "doctor",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": 0,
+     "amount": 0.25
+    },
+    {
+     "on": [
+      "doctor",
+      "mom"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": "w4",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "The doctor needed a magnifying glass."
+  },
+  {
+   "set": "doctor_office",
+   "place": {
+    "doctor": [
+     0,
+     0.5,
+     0
+    ],
+    "mom": [
+     3.6,
+     0.3,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "doctor",
+     "do": "hold",
+     "at": 0,
+     "item": "magnifier"
+    },
+    {
+     "who": "doctor",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "doctor",
+     "do": "nod",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "on": "doctor",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "He said, \"She's telling the same lie, again and again.\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "size",
+     "at": "w3",
+     "to": 0.15,
+     "dur": 0.3
+    },
+    {
+     "who": "mia",
+     "do": "size",
+     "at": "w5",
+     "to": 0.11,
+     "dur": 0.3
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.2
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "\"If she hits zero, she's gone.\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": 0,
+     "amount": 0.25
+    },
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": "w4",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.16
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "So I tried the easy way."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.16
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "I said, \"Mia, just tell us the truth. What did you do?\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "mia",
+     "do": "look",
+     "at": "w2",
+     "nod": -20
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": -15,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.16
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "She looked right at me and said,"
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     1.3,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:music box",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    },
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": "w3",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.16
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [
+    {
+     "prop": "music_box_broken",
+     "name": "music box",
+     "pos": [
+      -1.0,
+      -5.4,
+      3.05
+     ]
+    }
+   ],
+   "text": "\"I broke Grandma's music box.\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "size",
+     "at": "w2",
+     "to": 0.09,
+     "dur": 0.4
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.3,
+     "punch": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.16
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "Then she shrank to the size of my thumb."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.09
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "My stomach dropped."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -20,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.09
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "Because Mia didn't break it."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "xclose",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.09
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "I did."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.3,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sleep"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "hold": 1.5,
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "Friday night. I was dancing with my eyes closed."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.3,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": "arms_crossed",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "Don't ask."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     -4.2,
+     -2.0,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w6",
+     "turn": -35,
+     "nod": 20
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "prop:music box",
+      "leo"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "props": [
+    {
+     "prop": "music_box_broken",
+     "name": "music box",
+     "pos": [
+      -6.2,
+      -1.6,
+      0
+     ]
+    }
+   ],
+   "text": "I hid the pieces under my bed and told no one."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "mia": [
+     4.0,
+     -0.5,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "sizes": {
+    "mia": 0.72
+   },
+   "text": "But she saw."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "mia": [
+     0.4,
+     -2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "hold",
+     "at": 0,
+     "item": "glue"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "mia",
+     "do": "loop",
+     "at": "w3",
+     "kind": "scrub"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "prop:music box",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "sizes": {
+    "mia": 0.62
+   },
+   "props": [
+    {
+     "prop": "music_box_broken",
+     "name": "music box",
+     "pos": [
+      0.4,
+      -0.2,
+      0
+     ]
+    }
+   ],
+   "text": "And she's been gluing it back together ever since."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     -2.0,
+     0.5,
+     40
+    ],
+    "mia": [
+     2.0,
+     0.8,
+     -35
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      2.0,
+      0.8
+     ]
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w5",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mom",
+     "size": "medium",
+     "height": "ground",
+     "az": 20,
+     "at": 0,
+     "amount": 0.25
+    },
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": -10,
+     "at": "w6",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.6
+   },
+   "text": "Every time Mom asked who broke it, my little sister said,"
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "mia": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mia",
+     "do": "size",
+     "at": "w0",
+     "to": 0.5,
+     "dur": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.45
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.6
+   },
+   "text": "\"Me.\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -9,
+     1.0,
+     -90
+    ],
+    "mom": [
+     3.0,
+     0.8,
+     70
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -0.5,
+      1.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": -10,
+     "at": 0,
+     "amount": 0.25,
+     "follow": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "So I ran to Mom."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -1.9,
+     0.8,
+     20
+    ],
+    "mom": [
+     2.4,
+     0.8,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w3",
+     "pose": "hands_on_head"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "at": 0,
+     "amount": 0.25
+    },
+    {
+     "on": [
+      "leo",
+      "mom"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": "w4",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "I said, \"It was me. I broke it.\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 5,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.16
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "I waited for Mia to grow."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      -2.2,
+      -10.0
+     ]
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.45
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.16
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "Instead, a tiny voice screamed, \"He's lying!\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "size",
+     "at": "w2",
+     "to": 0.045,
+     "dur": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.2
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.16
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "And now she was the size of a grain of rice."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     1.0,
+     -10.0,
+     0
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": "w1",
+     "turn": 35,
+     "nod": 15
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": "w3",
+     "turn": -35,
+     "nod": 15
+    }
+   ],
+   "shots": [
+    {
+     "on": "mom",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.045
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "text": "Mom couldn't even see her."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -1.6,
+     -9.0,
+     20
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "torso.pitch": 48,
+      "head.tilt": 35,
+      "head.nod": 10
+     },
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 25,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.045
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "I put my ear to the table."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": 0,
+     "amount": 0.35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.045
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "I couldn't ask who broke it. She'd lie for me until there was nothing left."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.045
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "So I asked something else."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "ground",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    },
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": "w3",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.045
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "\"Mia. Who do you love so much"
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "xclose",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.045
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "that you'd disappear for him?\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "at": 0,
+     "amount": 0.5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.045
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "It was quiet for a long time."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      -2.2,
+      -10.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.045
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "Then she said, \"You.\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -10.0,
+     15
+    ],
+    "mia": [
+     0.4,
+     -5.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "mia",
+     "do": "size",
+     "at": "w3",
+     "to": 0.09,
+     "dur": 0.4
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.045
+   },
+   "z": {
+    "mia": 3.05
+   },
+   "props": [],
+   "text": "That one was true."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -4.0,
+     1.0,
+     20
+    ],
+    "mia": [
+     2.0,
+     1.0,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "size",
+     "at": "w1",
+     "to": 0.72,
+     "dur": 0.45
+    },
+    {
+     "who": "leo",
+     "do": "fall_back",
+     "at": "w5"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mia"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.09
+   },
+   "look": "dusk",
+   "text": "She shot up so fast she knocked me off my chair."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.4,
+     -0.6,
+     -35
+    ],
+    "mia": [
+     1.5,
+     -1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "mia",
+     "do": "size",
+     "at": "w2",
+     "to": 0.8,
+     "dur": 0.4
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "prop:kitchen door",
+      "mia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "door_marks",
+     "name": "kitchen door",
+     "pos": [
+      0.6,
+      -2.6,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "sizes": {
+    "mia": 0.72
+   },
+   "text": "Now she's one inch taller than last Sunday."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     1.0,
+     10
+    ],
+    "mom": [
+     3.0,
+     0.4,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      -1.2,
+      1.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mom"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "I'm grounded until I'm thirty."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "Worth it."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     -1.2,
+     -2.0,
+     0
+    ],
+    "mia": [
+     1.9,
+     -1.8,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": 0
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mia"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.72
+   },
+   "look": "night",
+   "text": "That night, Mia climbed into my bed."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     -2.0,
+     -2.0,
+     25
+    ],
+    "mia": [
+     2.0,
+     -1.8,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "mia",
+     "do": "look",
+     "at": "w1",
+     "nod": -18
+    }
+   ],
+   "shots": [
+    {
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.72,
+    "leo": 1.0
+   },
+   "look": "night",
+   "text": "She asked, \"Leo, are you just a normal boy?\""
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     -2.0,
+     -2.0,
+     25
+    ],
+    "mia": [
+     2.0,
+     -1.8,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.72,
+    "leo": 1.0
+   },
+   "look": "night",
+   "text": "I didn't want to scare her."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     -2.0,
+     -2.0,
+     25
+    ],
+    "mia": [
+     2.0,
+     -1.8,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 8,
+     "at": 0,
+     "amount": 0.5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.72,
+    "leo": 1.0
+   },
+   "look": "night",
+   "text": "So I said, \"Yes.\""
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     -2.0,
+     -2.0,
+     25
+    ],
+    "mia": [
+     2.0,
+     -1.8,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "size",
+     "at": "w3",
+     "to": 0.55,
+     "dur": 1.2
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "mia": 0.72,
+    "leo": 1.0
+   },
+   "look": "night",
+   "text": "And my shirt suddenly got"
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     -1.2,
+     -2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "size",
+     "at": 0,
+     "to": 0.3,
+     "dur": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "at": 0,
+     "amount": 0.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "leo": 0.55
+   },
+   "look": "night",
+   "text": "very big."
+  }
+ ]
+}
