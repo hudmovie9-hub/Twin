@@ -1,4 +1,4 @@
-# Re-render only the listed beats, reuse every other frame from an earlier run, assemble again.
+# Re-assemble from frames already rendered by earlier runs (grade, captions, sound).
 name: Fix Lies Shrink (Blender)
 on:
   push:
@@ -9,26 +9,9 @@ permissions:
   actions: read
 env:
   BASE_RUN: '52765029163'
-  BEATS: '51'
+  FIX_RUN: '52866885065'
 jobs:
-  render:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.13' }
-      - run: bash blender_short/setup.sh
-      - run: xvfb-run -a python blender_short/shard.py 0 1
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fixed
-          path: |
-            engine/bounce/clips/shrink/segs/*/frames
-            engine/bounce/clips/shrink/segs/*/bake.json
-          compression-level: 0
-          retention-days: 2
   assemble:
-    needs: render
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +29,8 @@ jobs:
         with:
           name: fixed
           path: engine/bounce/clips/shrink/segs
+          run-id: ${{ env.FIX_RUN }}
+          github-token: ${{ github.token }}
       - run: python engine/bounce/tools/story_render.py engine/bounce/clips/shrink --only-post --res 1080x1920
       - name: Push the video to its own branch
         run: |

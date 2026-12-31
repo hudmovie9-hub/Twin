@@ -188,3 +188,11 @@ a = 'cap=34.0 / 540, base=0.61,'
 assert s.count(a) == 1
 open(P, "w").write(s.replace(a, 'cap=34.0 / 540, base=0.76,'))
 print("grade and captions patched")
+
+# tiny-Mia shots: caption above her, not on top of her
+s = open(P).read()
+a = "            _draw_caps(img, live, t, fps)\n"
+assert s.count(a) == 1
+open(P, "w").write(s.replace(a, """            STYLES["word"]["base"] = 0.33 if any(a <= t < b for a, b in [[43.371, 44.939], [64.241, 66.561], [75.528, 77.071], [77.071, 78.759]]) else 0.76
+""" + a))
+print("tiny captions patched")
