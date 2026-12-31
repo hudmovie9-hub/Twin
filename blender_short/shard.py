@@ -10,6 +10,8 @@ bins = [[0, []] for _ in range(count)]
 for i in sorted(size, key=lambda i: -size[i]):           # longest first into the lightest share
     b = min(bins); b[0] += size[i]; b[1].append(i)
 total, segs = bins[idx]
+if os.environ.get("BEATS"):
+    segs = [int(x) for x in os.environ["BEATS"].split(",")]; total = sum(size[i] for i in segs)
 print("share", idx, "beats", sorted(segs), "frames", total, flush=True)
 for i in sorted(segs):
     out = "%s/segs/%d" % (clip, i)

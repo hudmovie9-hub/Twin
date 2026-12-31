@@ -2824,7 +2824,7 @@
     {
      "on": "leo",
      "size": "close",
-     "height": "ground",
+     "height": "chest",
      "az": 0,
      "at": 0,
      "amount": 0.4

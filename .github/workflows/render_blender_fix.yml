@@ -1,0 +1,64 @@
+# Re-render only the listed beats, reuse every other frame from an earlier run, assemble again.
+name: Fix Lies Shrink (Blender)
+on:
+  push:
+    branches: [lies-shrink-blender]
+    paths: ['blender_short/**', '.github/workflows/render_blender_fix.yml']
+permissions:
+  contents: write
+  actions: read
+env:
+  BASE_RUN: '52765029163'
+  BEATS: '51'
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: bash blender_short/setup.sh
+      - run: xvfb-run -a python blender_short/shard.py 0 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixed
+          path: |
+            engine/bounce/clips/shrink/segs/*/frames
+            engine/bounce/clips/shrink/segs/*/bake.json
+          compression-level: 0
+          retention-days: 2
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: bash blender_short/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: engine/bounce/clips/shrink/segs
+          run-id: ${{ env.BASE_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: fixed
+          path: engine/bounce/clips/shrink/segs
+      - run: python engine/bounce/tools/story_render.py engine/bounce/clips/shrink --only-post --res 1080x1920
+      - name: Push the video to its own branch
+        run: |
+          cd engine/bounce/clips/shrink
+          mkdir publish
+          cp out.mp4 publish/lies_shrink_blender.mp4
+          if [ $(stat -c %s out.mp4) -gt 95000000 ]; then
+            ffmpeg -v error -y -i out.mp4 -c:v libx264 -crf 22 -preset medium -c:a copy publish/lies_shrink_blender.mp4
+          fi
+          cp sheet*.jpg publish/ || true
+          cd publish
+          git init -q -b lies-shrink-blender-renders
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add . && git commit -qm "Rendered video"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lies-shrink-blender-renders

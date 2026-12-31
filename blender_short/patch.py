@@ -173,3 +173,18 @@ open(p, "w").write(s)
 print("dining patched")
 s = open(p).read().replace('mat("plate", "#fbfbf8"', 'mat("plate", "#d9d6cc"')
 open(p, "w").write(s)
+
+# softer colours (the default grade blew the warm rooms out) and captions below the faces
+G = os.path.join(R, "bounce/tools/grade.py")
+s = open(G).read()
+a = '''    "vivid": dict(clarity=0.35, clarity_sigma=0.022, contrast=0.30, black=0.012, gamma=0.93, vibrance=0.55,
+                  sat=1.05, warm=0.04, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),'''
+assert s.count(a) == 1
+open(G, "w").write(s.replace(a, '''    "vivid": dict(clarity=0.25, clarity_sigma=0.022, contrast=0.18, black=0.008, gamma=1.06, vibrance=0.15,
+                  sat=0.93, warm=0.0, shadow_cool=0.0, green_damp=0.3, green_warm=0.05),'''))
+P = os.path.join(R, "bounce/tools/post.py")
+s = open(P).read()
+a = 'cap=34.0 / 540, base=0.61,'
+assert s.count(a) == 1
+open(P, "w").write(s.replace(a, 'cap=34.0 / 540, base=0.76,'))
+print("grade and captions patched")

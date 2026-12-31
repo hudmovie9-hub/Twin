@@ -1,7 +1,5 @@
 name: Render Lies Shrink (Blender)
 on:
-  push:
-    branches: [lies-shrink-blender]
   workflow_dispatch:
 permissions:
   contents: write
