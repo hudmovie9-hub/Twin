@@ -1,0 +1,1803 @@
+{
+ "cast": {
+  "leo": "jax",
+  "nia": "zoe",
+  "mom": "mom",
+  "dad": "dad",
+  "teacher": "teacher",
+  "bus": "fogg",
+  "nora": "nora",
+  "red": "red",
+  "ben": "ben",
+  "milo": "milo"
+ },
+ "beats": [
+  {
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -2.2,
+     0.6,
+     20
+    ],
+    "red": [
+     2.0,
+     0.6,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "red",
+     "do": "wave",
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "red",
+     "do": "vanish",
+     "at": "w5"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "nora",
+      "red"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.35
+    },
+    {
+     "on": [
+      "nora",
+      "red"
+     ],
+     "size": "close",
+     "height": "chest",
+     "az": -8,
+     "at": "w5-0.3",
+     "amount": 0.3
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "text": "In this town, if you say goodbye, they vanish."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "red": [
+     0.4,
+     -1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "red",
+     "do": "look",
+     "at": "w1",
+     "turn": 30
+    },
+    {
+     "who": "red",
+     "do": "vanish",
+     "at": "w4-0.1"
+    }
+   ],
+   "shots": [
+    {
+     "on": "red",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "At midnight, they're simply gone."
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -2.2,
+     0.6,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "nora",
+     "do": "look",
+     "at": "w2",
+     "turn": 35
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "at": "w5",
+     "pose": "shrug"
+    }
+   ],
+   "shots": [
+    {
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "at": 0,
+     "amount": 0.35
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "text": "And everyone forgets they ever lived."
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -4.0,
+     0.4,
+     20
+    ],
+    "ben": [
+     0,
+     0.9,
+     0
+    ],
+    "milo": [
+     4.0,
+     0.4,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "nora",
+      "ben",
+      "milo"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "text": "So nobody here says it."
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "bus": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bus",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bus",
+     "do": "wave",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "on": "bus",
+     "size": "medium",
+     "height": "chest",
+     "az": 12,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    1,
+    0
+   ],
+   "bus": "w0",
+   "text": "Our bus driver says, \"Later.\""
+  },
+  {
+   "set": "school_hall",
+   "place": {
+    "teacher": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "teacher",
+     "do": "walk",
+     "at": "w3",
+     "to": [
+      5,
+      4.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": "teacher",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "My teacher just walks out."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "dad": [
+     3.4,
+     -9.6,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w4",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:radio",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.45
+    },
+    {
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "at": "w4",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "radio",
+     "pos": [
+      0,
+      -5.4,
+      3.05
+     ]
+    }
+   ],
+   "text": "The radio cuts every song before it ends."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w3",
+     "pose": "shrug"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "I'm the kid who forgets everything."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     -2.0,
+     0,
+     -22
+    ],
+    "nia": [
+     1.9,
+     0.4,
+     22
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "nia",
+     "do": "hop",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "nia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    },
+    {
+     "on": "nia",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "at": "w4",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sizes": {
+    "nia": 0.74
+   },
+   "text": "My little sister Nia never does."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     -2.1,
+     -0.5,
+     -32
+    ],
+    "nia": [
+     1.9,
+     -0.3,
+     32
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "nia",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 88,
+      "rarm.raise": -32
+     },
+     "keep": true
+    },
+    {
+     "who": "nia",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward",
+     "keep": true
+    },
+    {
+     "who": "nia",
+     "do": "nod",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "nia"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.35
+    },
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 25,
+     "at": "w5",
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "sizes": {
+    "nia": 0.74
+   },
+   "text": "Every night, she ties a red thread on my wrist."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "nia": [
+     0.4,
+     -0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nia",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "on": "nia",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "sizes": {
+    "nia": 0.74
+   },
+   "text": "\"So you don't forget me,\" she says."
+  },
+  {
+   "set": "bedroom_empty",
+   "place": {
+    "leo": [
+     -4.6,
+     -1.0,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w4",
+     "turn": -60,
+     "nod": 15
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "wide",
+     "height": "high",
+     "az": -25,
+     "at": 0,
+     "amount": 0.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "Until one morning, her bed was gone."
+  },
+  {
+   "set": "bedroom_empty",
+   "place": {
+    "leo": [
+     -8.6,
+     -2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "wide",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.15
+    },
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": "w2",
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "Not empty. Gone."
+  },
+  {
+   "set": "bedroom_empty",
+   "place": {
+    "leo": [
+     -2.0,
+     -1.0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w1",
+     "turn": 25,
+     "nod": 25
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "Her shoes were gone."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -2.2,
+     -1.2,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w0",
+     "turn": -25,
+     "nod": 20
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "Her cup was gone."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -3.6,
+     -0.6,
+     -25
+    ],
+    "mom": [
+     0.4,
+     -1.4,
+     0
+    ],
+    "dad": [
+     4.8,
+     -0.8,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      0.6,
+      -1.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mom",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    },
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "at": "w4",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "At breakfast, I asked, \"Where's Nia?\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -3.6,
+     -0.6,
+     -25
+    ],
+    "mom": [
+     0.4,
+     -1.4,
+     0
+    ],
+    "dad": [
+     4.8,
+     -0.8,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": -8,
+     "at": 0,
+     "amount": 0.5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "Mom smiled and said, \"Who?\""
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -3.6,
+     -0.6,
+     -25
+    ],
+    "mom": [
+     0.4,
+     -1.4,
+     0
+    ],
+    "dad": [
+     4.8,
+     -0.8,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": "w1",
+     "pose": "shrug"
+    }
+   ],
+   "shots": [
+    {
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "Dad didn't know her either."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -5.2,
+     -0.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:photo",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.2
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "family_photo",
+     "name": "photo",
+     "pos": [
+      0,
+      -3.0,
+      0
+     ]
+    }
+   ],
+   "text": "In our family photo, I stood alone,"
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     -5.2,
+     -0.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:photo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "family_photo",
+     "name": "photo",
+     "pos": [
+      0,
+      -3.0,
+      0
+     ]
+    }
+   ],
+   "text": "holding nobody's hand."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     0,
+     -0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 88,
+      "rarm.raise": -32
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 35,
+     "at": 0,
+     "amount": 0.35
+    },
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "at": "w5",
+     "amount": 0.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "But the red thread was still on my wrist."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "leo": [
+     0,
+     -0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -8,
+     "at": 0,
+     "amount": 0.45
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "I remembered her."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.45,
+     "punch": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "And that meant someone had said goodbye."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.3,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "phone"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 82,
+      "rarm.raise": -10,
+      "head.nod": 14
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "Then I saw my phone."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.3,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "phone"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 82,
+      "rarm.raise": -10,
+      "head.nod": 14
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "high",
+     "az": 20,
+     "at": 0,
+     "amount": 0.35
+    },
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "at": "w3",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "One voice message, sent at 11:59."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.3,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "phone"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 82,
+      "rarm.raise": -10,
+      "head.nod": 14
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "I pressed play."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.3,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "phone"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 82,
+      "rarm.raise": -10,
+      "head.nod": 14
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "at": 0,
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "Someone was crying."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.3,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "phone"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 82,
+      "rarm.raise": -10,
+      "head.nod": 14
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -6,
+     "at": 0,
+     "amount": 0.5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "Then they whispered, \"Goodbye, Nia.\""
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.3,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "phone"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 82,
+      "rarm.raise": -10,
+      "head.nod": 14
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "xclose",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.4,
+     "punch": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "It was my voice."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.3,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_head",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "at": 0,
+     "amount": 0.35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "I don't remember saying it."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.3,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "phone"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 82,
+      "rarm.raise": -10,
+      "head.nod": 14
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w8",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "at": 0,
+     "amount": 0.25
+    },
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "at": "w4",
+     "amount": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "My phone buzzed again. A new message. From Nia."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0.3,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "phone"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 82,
+      "rarm.raise": -10,
+      "head.nod": 14
+     },
+     "keep": true
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "shots": [
+    {
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 8,
+     "at": 0,
+     "amount": 0.45
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "text": "\"Stop remembering me,\" she wrote."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     1.6,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "thread",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": 0,
+     "item": "phone"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 82,
+      "rarm.raise": -10,
+      "head.nod": 14
+     },
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "prop:him"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "at": 0,
+     "amount": 0.35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "props": [
+    {
+     "prop": "watcher",
+     "name": "him",
+     "pos": [
+      -2.4,
+      -5.5,
+      0
+     ]
+    }
+   ],
+   "text": "\"He can hear you.\""
+  }
+ ]
+}

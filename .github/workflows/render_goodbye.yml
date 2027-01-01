@@ -1,0 +1,58 @@
+name: Render Never Say Goodbye
+on:
+  push:
+    branches: [goodbye-video]
+    paths: ['goodbye_short/**', '.github/workflows/render_goodbye.yml']
+permissions:
+  contents: write
+concurrency:
+  group: goodbye-video
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: bash goodbye_short/setup.sh
+      - run: xvfb-run -a python goodbye_short/shard.py ${{ matrix.part }} 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: |
+            engine/bounce/clips/goodbye/segs/*/frames
+            engine/bounce/clips/goodbye/segs/*/bake.json
+          compression-level: 0
+          retention-days: 2
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: bash goodbye_short/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: engine/bounce/clips/goodbye/segs
+      - run: python engine/bounce/tools/story_render.py engine/bounce/clips/goodbye --only-post --res 1080x1920
+      - name: Push the video to its own branch
+        run: |
+          cd engine/bounce/clips/goodbye
+          mkdir publish
+          cp out.mp4 publish/never_say_goodbye.mp4
+          cp sheet*.jpg publish/ || true
+          cd publish
+          git init -q -b goodbye-video-renders
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add . && git commit -qm "Rendered video"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" goodbye-video-renders
