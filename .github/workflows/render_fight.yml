@@ -1,0 +1,52 @@
+name: Render fight
+on:
+  push:
+    branches: [fight-video]
+    paths: ['fight_short/**', '.github/workflows/render_fight.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fight-video
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: bash fight_short/setup.sh
+      - run: xvfb-run -a python fight_short/shard.py ${{ matrix.part }} 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: fight_short/out/*.png
+          compression-level: 0
+          retention-days: 2
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install -q pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: fight_short/out
+      - run: python fight_short/post.py
+      - name: Push the video to its own branch
+        run: |
+          mkdir publish && cp fight_short/fight_silent.mp4 publish/ && cd publish
+          git init -q -b fight-video-renders
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add . && git commit -qm "Rendered video"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fight-video-renders
